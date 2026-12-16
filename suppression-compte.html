@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppression de compte — Cartly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5EDE0;
+      color: #2D1F0E;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { color: #E05252; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #E7DCCA;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: #2D1F0E; letter-spacing: -0.5px; }
+    .logo span { color: #E05252; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo-img { height: 30px; width: auto; display: block; }
+    .lang-switch {
+      margin-left: auto;
+      font-size: 13px;
+      color: #A68B6E;
+      border: 1px solid #E7DCCA;
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+    .wrapper { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; }
+    .doc-header { margin-bottom: 32px; }
+    .doc-badge {
+      display: inline-block;
+      background: #FBE9E4;
+      color: #E05252;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .doc-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .doc-subtitle { font-size: 13px; color: #A68B6E; }
+    .intro-card {
+      background: #fff;
+      border: 1px solid #E7DCCA;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .intro-card .label {
+      font-size: 11px; font-weight: 700; color: #A68B6E;
+      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .intro-card p { color: #4B3F2E; font-size: 14px; line-height: 1.65; }
+    .intro-card p + p { margin-top: 10px; }
+    .section {
+      background: #fff;
+      border: 1px solid #E7DCCA;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 11px; font-weight: 700; color: #E05252;
+      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .section-divider { height: 1px; background: #E7DCCA; margin-bottom: 18px; }
+    .clause { display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start; }
+    .clause-num { font-size: 11px; font-weight: 700; color: #E05252; min-width: 32px; padding-top: 2px; flex-shrink: 0; }
+    .clause-text { font-size: 14px; color: #4B3F2E; line-height: 1.65; }
+    h3.sub { font-size: 13px; font-weight: 700; color: #2D1F0E; margin: 14px 0 8px; }
+    ul.list { list-style: none; padding-left: 0; margin-bottom: 10px; }
+    ul.list li {
+      font-size: 14px; color: #4B3F2E; line-height: 1.6;
+      padding: 4px 0 4px 20px; position: relative;
+    }
+    ul.list li::before {
+      content: ''; position: absolute; left: 6px; top: 12px;
+      width: 6px; height: 6px; background: #E05252; border-radius: 50%;
+    }
+    .note {
+      background: #FBF1E6; border-radius: 10px;
+      padding: 12px 14px; margin: 10px 0;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .note-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .note p { font-size: 13px; color: #2D1F0E; line-height: 1.55; }
+    table.third-party {
+      width: 100%; border-collapse: collapse;
+      font-size: 13px; margin-top: 10px;
+    }
+    table.third-party th {
+      background: #F5EDE0; text-align: left;
+      padding: 10px 12px; font-weight: 700; color: #4B3F2E;
+      border-bottom: 1px solid #E7DCCA;
+    }
+    table.third-party td {
+      padding: 10px 12px; color: #4B3F2E;
+      border-bottom: 1px solid #F5EDE0; vertical-align: top;
+    }
+    .rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+    .right-card { background: #F5EDE0; border-radius: 10px; padding: 14px; }
+    .right-card .right-title { font-size: 13px; font-weight: 700; color: #2D1F0E; margin-bottom: 4px; }
+    .right-card p { font-size: 12px; color: #4B3F2E; line-height: 1.5; }
+    .contact-card {
+      background: #fff; border: 1px solid #E7DCCA;
+      border-radius: 16px; padding: 32px 24px;
+      text-align: center; margin-top: 8px;
+    }
+    .contact-card .icon { font-size: 32px; margin-bottom: 12px; }
+    .contact-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .contact-card p { font-size: 14px; color: #A68B6E; line-height: 1.6; }
+    .site-footer {
+      text-align: center; padding: 24px;
+      font-size: 12px; color: #A68B6E;
+      border-top: 1px solid #E7DCCA;
+    }
+    @media (max-width: 600px) {
+      .doc-title { font-size: 22px; }
+      .section { padding: 18px; }
+      .rights-grid { grid-template-columns: 1fr; }
+      table.third-party { font-size: 12px; }
+      table.third-party th, table.third-party td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand"><img src="logo.png" alt="Cartly" class="logo-img"><span class="logo">Cart<span>ly</span></span></div>
+  <a href="delete-account.html" class="lang-switch">English</a>
+</header>
+
+<div class="wrapper">
+
+  <div class="doc-header">
+    <div class="doc-badge">Mis à jour : 16 décembre 2026</div>
+    <h1 class="doc-title">Suppression de compte</h1>
+    <p class="doc-subtitle">Application mobile Cartly — Comment supprimer votre compte et vos données</p>
+  </div>
+
+  <div class="intro-card">
+    <div class="label">En bref</div>
+    <p>Vous pouvez supprimer votre compte Cartly vous-même, directement dans l'application, en moins d'une minute. La suppression est <strong>immédiate et définitive</strong> : elle n'est pas réversible et ne nécessite aucune demande de notre part.</p>
+    <p>Si vous n'avez plus accès à l'application, écrivez-nous et nous la ferons pour vous.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1. Supprimer depuis l'application</div>
+    <div class="section-divider"></div>
+    <div class="clause"><span class="clause-num">1.1</span><span class="clause-text">Ouvrez Cartly, puis l'onglet <strong>Réglages</strong>.</span></div>
+    <div class="clause"><span class="clause-num">1.2</span><span class="clause-text">Faites défiler jusqu'à <strong>Supprimer mon compte</strong>, en bas de la section du compte.</span></div>
+    <div class="clause"><span class="clause-num">1.3</span><span class="clause-text">Saisissez votre adresse courriel pour confirmer. Cette étape existe pour éviter une suppression accidentelle.</span></div>
+    <div class="clause"><span class="clause-num">1.4</span><span class="clause-text">Le compte et les données associées sont supprimés immédiatement, et vous êtes déconnecté.</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2. Supprimer sans l'application</div>
+    <div class="section-divider"></div>
+    <div class="clause"><span class="clause-num">2.1</span><span class="clause-text">Écrivez à <a href="mailto:support@cartly.info">support@cartly.info</a> depuis l'adresse courriel du compte, avec « Suppression de compte » en objet.</span></div>
+    <div class="clause"><span class="clause-num">2.2</span><span class="clause-text">Nous vérifions que la demande provient bien du titulaire, puis nous procédons à la suppression et vous confirmons par courriel.</span></div>
+    <div class="clause"><span class="clause-num">2.3</span><span class="clause-text">Délai de traitement : au plus trente (30) jours suivant la réception d'une demande complète.</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3. Ce qui est supprimé</div>
+    <div class="section-divider"></div>
+    <div class="clause"><span class="clause-num">3.1</span><span class="clause-text">Le compte lui-même, ainsi que l'adresse courriel et le mode de connexion (mot de passe ou lien avec un compte Google ou Apple).</span></div>
+    <div class="clause"><span class="clause-num">3.2</span><span class="clause-text">Le profil : prénom, nom, photo de profil ou emoji choisi.</span></div>
+    <div class="clause"><span class="clause-num">3.3</span><span class="clause-text">Les paramètres : adresse, rayon de recherche, épiceries sélectionnées, langue.</span></div>
+    <div class="clause"><span class="clause-num">3.4</span><span class="clause-text">Le contenu créé dans l'application : listes d'épicerie, modèles de liste, recettes sauvegardées, historique des sessions de magasinage.</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">4. Ce qui est conservé, et pourquoi</div>
+    <div class="section-divider"></div>
+    <div class="clause"><span class="clause-num">4.1</span><span class="clause-text">Une seule chose est conservée : une <strong>empreinte à sens unique</strong> de l'adresse courriel, accompagnée de la date de fin de la période d'essai. Cette empreinte est le résultat d'un calcul irréversible : elle ne permet ni de retrouver l'adresse courriel, ni de vous identifier, ni de vous contacter.</span></div>
+    <div class="clause"><span class="clause-num">4.2</span><span class="clause-text">Elle sert uniquement à empêcher qu'un même courriel obtienne plusieurs périodes d'essai gratuites en supprimant et recréant un compte. Sans elle, l'essai gratuit serait illimité et le service ne tiendrait pas.</span></div>
+    <div class="clause"><span class="clause-num">4.3</span><span class="clause-text">Les copies de sauvegarde de nos systèmes peuvent prendre jusqu'à quatre-vingt-dix (90) jours supplémentaires pour être entièrement purgées. Elles ne sont ni consultées ni utilisées pendant ce délai, sauf en cas de restauration d'urgence.</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">5. Abonnement en cours</div>
+    <div class="section-divider"></div>
+    <div class="clause"><span class="clause-num">5.1</span><span class="clause-text">Supprimer le compte <strong>n'annule pas</strong> un abonnement actif : les abonnements sont gérés par Google Play ou par l'App Store, et eux seuls peuvent les résilier.</span></div>
+    <div class="clause"><span class="clause-num">5.2</span><span class="clause-text">Si vous avez un abonnement Cartly, résiliez-le d'abord dans Google Play (Abonnements) ou dans les réglages de votre identifiant Apple, puis supprimez le compte.</span></div>
+  </div>
+
+  <div class="contact-card">
+    <div class="icon">✉️</div>
+    <h3>Une question sur vos données ?</h3>
+    <p>Responsable de la protection des renseignements personnels :<br>
+    <a href="mailto:support@cartly.info"><strong>support@cartly.info</strong></a><br>
+    Réponse dans les 30 jours suivant réception de la demande complète.</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>© 2026 Cartly Inc. Tous droits réservés. · <a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="conditions-utilisation.html">Conditions d'utilisation</a> · <a href="delete-account.html">English</a></p>
+</footer>
+
+</body>
+</html>
